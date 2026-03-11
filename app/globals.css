@@ -1,0 +1,104 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'DM Sans', system-ui, sans-serif;
+  background: #0a0a0a;
+  color: #f0f0f0;
+  -webkit-font-smoothing: antialiased;
+}
+
+::-webkit-scrollbar { width: 5px; }
+::-webkit-scrollbar-track { background: #111; }
+::-webkit-scrollbar-thumb { background: #333; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #f97316; }
+
+@layer components {
+  /* Buttons */
+  .btn-primary {
+    @apply bg-orange-500 hover:bg-orange-600 active:scale-95 text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-150 shadow-lg shadow-orange-500/20 flex items-center justify-center gap-2 select-none;
+  }
+  .btn-secondary {
+    @apply bg-zinc-800 hover:bg-zinc-700 border border-zinc-700 text-white font-semibold px-5 py-2.5 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 select-none;
+  }
+  .btn-ghost {
+    @apply hover:bg-zinc-800 text-zinc-400 hover:text-white px-4 py-2 rounded-xl transition-all duration-150 flex items-center gap-2 select-none;
+  }
+  .btn-danger {
+    @apply bg-red-500/10 hover:bg-red-500/20 border border-red-500/30 text-red-400 font-semibold px-5 py-2.5 rounded-xl transition-all duration-150 flex items-center justify-center gap-2 select-none;
+  }
+
+  /* Cards */
+  .card {
+    @apply bg-zinc-900 border border-zinc-800 rounded-2xl p-5;
+  }
+  .card-hover {
+    @apply card hover:border-zinc-700 hover:bg-zinc-800/60 transition-all duration-200 cursor-pointer;
+  }
+  .card-orange {
+    @apply card border-orange-500/20 bg-orange-500/5;
+  }
+
+  /* Inputs */
+  .input {
+    @apply w-full bg-zinc-800 border border-zinc-700 text-white placeholder-zinc-500 rounded-xl px-4 py-3 focus:outline-none focus:border-orange-500 focus:ring-1 focus:ring-orange-500/20 transition-all duration-150 text-sm;
+  }
+  .select-input {
+    @apply input appearance-none cursor-pointer;
+  }
+
+  /* Badges */
+  .badge { @apply inline-flex items-center gap-1 px-2.5 py-1 rounded-full text-xs font-semibold; }
+  .badge-green { @apply badge bg-emerald-500/15 text-emerald-400 border border-emerald-500/20; }
+  .badge-orange { @apply badge bg-orange-500/15 text-orange-400 border border-orange-500/20; }
+  .badge-red { @apply badge bg-red-500/15 text-red-400 border border-red-500/20; }
+  .badge-blue { @apply badge bg-blue-500/15 text-blue-400 border border-blue-500/20; }
+  .badge-zinc { @apply badge bg-zinc-700 text-zinc-300; }
+
+  /* Nav */
+  .nav-link {
+    @apply flex items-center gap-3 px-3 py-2.5 rounded-xl text-zinc-500 hover:text-white hover:bg-zinc-800 transition-all duration-150 text-sm font-medium;
+  }
+  .nav-link-active {
+    @apply nav-link bg-orange-500/10 text-orange-400 border border-orange-500/20 hover:bg-orange-500/15;
+  }
+
+  /* Page titles */
+  .page-title { @apply font-display text-2xl font-bold text-white; }
+  .page-sub { @apply text-zinc-500 text-sm mt-0.5 mb-6; }
+
+  /* Stat card */
+  .stat { @apply card flex items-center gap-4; }
+  .stat-icon { @apply w-11 h-11 rounded-xl flex items-center justify-center flex-shrink-0; }
+
+  /* Mock map */
+  .mock-map {
+    background: linear-gradient(145deg, #0f1a2e 0%, #0a1020 60%, #0f1a2e 100%);
+    position: relative; overflow: hidden;
+  }
+  .mock-map::before {
+    content: '';
+    position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(255,255,255,0.025) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255,255,255,0.025) 1px, transparent 1px);
+    background-size: 36px 36px;
+  }
+  .road-h { position: absolute; height: 7px; background: rgba(255,255,255,0.07); border-radius: 4px; left: 0; right: 0; }
+  .road-v { position: absolute; width: 7px; background: rgba(255,255,255,0.07); border-radius: 4px; top: 0; bottom: 0; }
+
+  /* Toggle switch */
+  .toggle-track {
+    @apply relative w-12 h-6 rounded-full transition-colors duration-200 cursor-pointer;
+  }
+  .toggle-thumb {
+    @apply absolute top-0.5 w-5 h-5 bg-white rounded-full shadow transition-all duration-200;
+  }
+
+  /* Divider */
+  .divider { @apply border-t border-zinc-800 my-1; }
+}
